@@ -1,0 +1,231 @@
+:root {
+    --bg-page: #fff2f2;        
+    --ochre-dark: #8c4a1d;       
+    --ochre-light: #d97d36;      
+    --accent-blue: #1b4393;    
+    --text-white: #ffffff;
+    --text-cream: #f4e8df;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-page);
+    font-family: 'Montserrat', sans-serif;
+    color: var(--text-white);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 60px 20px;
+}
+
+.portfolio-container {
+    display: grid;
+    grid-template-columns: 300px 360px 300px;
+    grid-template-rows: auto auto auto;
+    gap: 20px;
+    width: 100%;
+    max-width: 1020px;
+    position: relative;
+    align-items: start;
+}
+
+.card {
+    background-color: var(--ochre-dark);
+    padding: 25px;
+    box-shadow: 0 10px 25px rgba(140, 74, 29, 0.15);
+    border-radius: 2px;
+}
+
+
+.hero-image-block {
+    grid-column: 2;
+    grid-row: 1;
+    background-color: var(--accent-blue);
+    padding: 15px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+    z-index: 2;
+}
+
+.profile-photo {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+    filter: grayscale(100%); 
+}
+
+.about-card {
+    grid-column: 1;
+    grid-row: 1;
+    margin-top: 100px;
+    z-index: 3;
+    position: relative;
+    border-top: 18px solid var(--ochre-light);
+}
+
+.about-card h2 {
+    font-size: 1.6rem;
+    margin-bottom: 15px;
+    color: var(--text-white);
+    letter-spacing: 0.5px;
+}
+
+.about-card p {
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: var(--text-cream);
+}
+
+.sidebar-card {
+    grid-column: 3;
+    grid-row: 1;
+    border-top: 18px solid var(--ochre-light);
+    z-index: 3;
+}
+
+.section-block {
+    margin-bottom: 22px;
+}
+
+.section-block:last-child {
+    margin-bottom: 0;
+}
+
+.sidebar-card h3 {
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--ochre-light);
+    margin-bottom: 8px;
+}
+
+.meta-title {
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.sub-text {
+    font-size: 0.75rem;
+    color: var(--text-cream);
+    margin-bottom: 8px;
+}
+
+.tags {
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: var(--text-cream);
+}
+
+.name-card {
+    grid-column: 1 / span 3;
+    grid-row: 2;
+    background-color: var(--ochre-dark);
+    margin-top: -30px; 
+    padding: 40px;
+    text-align: center;
+    z-index: 1;
+}
+
+.name-card h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 3.2rem;
+    letter-spacing: 1px;
+    text-transform: capitalize;
+}
+
+.title-sub {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.3rem;
+    color: var(--text-cream);
+    margin-bottom: 25px;
+}
+
+.contact-details {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    font-size: 0.85rem;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 15px;
+    color: var(--text-cream);
+}
+
+.projects-card {
+    grid-column: 1;
+    grid-row: 3;
+    font-size: 0.8rem;
+    line-height: 1.5;
+}
+
+.projects-card h3 {
+    font-size: 1rem;
+    text-transform: uppercase;
+    color: var(--ochre-light);
+    margin-bottom: 10px;
+}
+
+.project-item {
+    margin-bottom: 8px;
+    color: var(--text-cream);
+}
+
+.margin-top {
+    margin-top: 20px;
+}
+
+.quote {
+    font-style: italic;
+    color: var(--text-cream);
+}
+
+.action-card {
+    grid-column: 3;
+    grid-row: 3;
+}
+
+.action-item {
+    margin-bottom: 15px;
+}
+
+.action-item:last-child {
+    margin-bottom: 0;
+}
+
+.action-item h4 {
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+}
+
+.action-item p {
+    font-size: 0.75rem;
+    color: var(--text-cream);
+}
+
+@media (max-width: 960px) {
+    .portfolio-container {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+        padding: 10px;
+    }
+    .hero-image-block, .about-card, .sidebar-card, .name-card, .projects-card, .action-card {
+        grid-column: 1;
+        grid-row: auto;
+        margin-top: 0;
+    }
+    .name-card {
+        order: -1; 
+    }
+    .contact-details {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
